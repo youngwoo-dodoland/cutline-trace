@@ -1,0 +1,135 @@
+{
+  "_note": "선따기 수치는 모두 여기 한곳에 둔다. 규칙이 바뀌면 references/rules.md와 이 파일만 고친다. 각 항목의 rule 값은 규칙 번호다.",
+
+  "product": {
+    "rule": "3, 14",
+    "width_mm": 65.0,
+    "bleed_mm": 1.0,
+    "art_width_with_bleed_mm": 67.0,
+    "art_width_without_bleed_mm": 65.0,
+    "_frame_note": "틀 변(좌·우·아래)의 테두리 선은 제품 틀 바깥 bleed_mm 자리에 둔다. 그래야 inset 뒤에 폭 width_mm 틀에 온다."
+  },
+
+  "holes": {
+    "rule": "4, 16",
+    "min_narrow_side_mm": 0.7,
+    "grow_mm": 1.0
+  },
+
+  "straight": {
+    "rule": "5, 6, 7",
+    "_axis_note": "가로·세로 맞춤은 두 단계다. 판단 파일에서 꼭짓점으로 그린 방향이 axis_intent_deg 안쪽이면 처음부터 가로·세로선으로 보고 위치만 맞춘다. 더 기울게 그린 선은 근거선의 기울기대로 맞춘 뒤, 맞춘 기울기가 axis_snap_deg 안쪽이면 가로·세로로 세운다(X 조각과 판 선 정리에도 axis_snap_deg를 쓴다).",
+    "axis_snap_deg": 1.0,
+    "axis_intent_deg": 3.0,
+    "level_merge_mm": 0.12,
+    "level_warn_spread_mm": 0.2,
+    "level_min_length_mm": 0.8,
+    "_corridor_note": "직선 조각 둘레에서 근거선을 찾는 폭(±). 대상 폭이 이것의 두 배보다 좁으면 반대쪽 옆면이 들어오므로 가까운 쪽만 쓴다.",
+    "corridor_mm": 0.3,
+    "corner_search_mm": 0.8,
+    "end_skip_mm": 0.15,
+    "min_coverage": 0.35
+  },
+
+  "curve": {
+    "rule": "9, 10",
+    "smooth_sigma_mm": 0.08,
+    "fit_tol_mm": 0.06,
+    "nature_fit_tol_mm": 0.1,
+    "arc_max_resid_mm": 0.15,
+    "despike_mm": 2.0,
+    "auto_dp_mm": 0.08,
+    "auto_despike_mm": 0.0,
+    "auto_line_dev_mm": 0.09,
+    "nature_despike_mm": 0.0
+  },
+
+  "nodes": {
+    "rule": "10",
+    "structure_max_per_10mm": 4.0,
+    "nature_max_per_10mm": 7.0
+  },
+
+  "accuracy": {
+    "rule": "11",
+    "target_mm": 0.1,
+    "flag_mm": 0.3
+  },
+
+  "checks": {
+    "rule": "11, 12",
+    "min_segment_mm": 0.3,
+    "reversal_deg": 150.0,
+    "right_angle_tol_deg": 5.0,
+    "region_min_mm": 0.3,
+    "region_zone_mm": 1.5,
+    "frame_zone_mm": 1.2,
+    "smear_edge_mm": 1.0,
+    "_region_note": "선 안에 들어온 투명·번진 부분, 선 밖으로 빠진 불투명 부분 가운데 이 두께보다 두꺼운 것을 검사 목록에 올린다(오목한 곳 건너뜀, 대상 잘림)."
+  },
+
+  "offset": {
+    "rule": "13, 15",
+    "inset_mm": 1.0,
+    "mitre_limit": 5.0
+  },
+
+  "thin": {
+    "rule": "17, 18, 19, 20",
+    "min_width_mm": 0.7,
+    "foot_overlap_mm": 0.3,
+    "foot_max_reach_mm": 6.0,
+    "min_report_area_mm2": 0.02,
+    "corner_tip_max_area_mm2": 0.15,
+    "_tip_note": "이보다 작은 가는 부분은 대상이 아니라 뾰족한 모서리 끝으로 보고 B판에서 따로 남기지 않는다(목록에는 적는다)."
+  },
+
+  "bleed_detect": {
+    "_note": "번진 띠 자동 찾기. 띠는 가장자리 색을 바깥으로 늘려 채운 곳이라 바깥 방향으로 색이 그대로다.",
+    "max_depth_mm": 2.5,
+    "tau": 3.0,
+    "run_mm": 0.12,
+    "depth_median_mm": 1.0,
+    "depth_smooth_mm": 0.15,
+    "depth_bias_px": 1.0,
+    "_bias_note": "띠에는 늘린 원래 가장자리 줄 한 줄이 함께 잡히고, 0.5 px 간격으로 재므로 깊이에서 1 px를 뺀다."
+  },
+
+  "texture": {
+    "_note": "무늬 그림(texture.png)과 무늬 시작 근거선. 밋밋하거나 흐린 띠처럼 복제가 아닌 띠를 가리는 데 쓴다.",
+    "window_mm": 0.04,
+    "highpass_px": 1.5,
+    "flat_grad": 6.0,
+    "streak_coherence": 0.5,
+    "streak_along": 0.35,
+    "near_edge_mm": 3.0,
+    "onset_fraction": 0.6,
+    "onset_run_mm": 0.1
+  },
+
+  "draft": {
+    "simplify_mm": 0.08,
+    "max_per_10mm": 5.0,
+    "simplify_max_mm": 0.4,
+    "curve_run_max_seg_mm": 0.9,
+    "curve_turn_max_deg": 35.0,
+    "frame_snap_mm": 1.6,
+    "frame_min_run_mm": 8.0,
+    "min_hole_area_mm2": 0.5
+  },
+
+  "views": {
+    "survey_px_per_mm": 60,
+    "tile_mm": [12.0, 9.0],
+    "check_px_per_mm": 70
+  },
+
+  "style": {
+    "_note": "선 색은 RGB 0~1, 굵기는 pt. 테두리 선은 초록 1 pt(디자이너 예시 파일과 같은 색), A판 파랑, A판(가는 조각 남김) 하늘색 점선, B판 보라.",
+    "line": {"rgb": [0.07, 0.653, 0.312], "width_pt": 1.0, "dash": []},
+    "cut_A": {"rgb": [0.0, 0.33, 0.88], "width_pt": 1.0, "dash": []},
+    "cut_A_thin": {"rgb": [0.0, 0.62, 0.95], "width_pt": 1.0, "dash": [2.0, 1.5]},
+    "cut_B": {"rgb": [0.55, 0.16, 0.8], "width_pt": 1.0, "dash": []},
+    "page_margin_mm": 3.0
+  }
+}
